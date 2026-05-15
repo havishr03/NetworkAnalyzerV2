@@ -10,10 +10,14 @@ import java.sql.Statement;
  */
 public class DatabaseUtil {
     
-    // We use environment variables so this connects locally on Ubuntu or remotely on Render.com
-    private static final String URL = System.getenv("JDBC_URL") != null ? System.getenv("JDBC_URL") : "jdbc:postgresql://localhost:5432/packetdb";
-    private static final String USER = System.getenv("JDBC_USER") != null ? System.getenv("JDBC_USER") : "postgres";
-    private static final String PASS = System.getenv("JDBC_PASSWORD") != null ? System.getenv("JDBC_PASSWORD") : "postgres";
+    // IMPORTANT: Hardcoded fallback for the remote Render PostgreSQL database
+    private static final String REMOTE_URL = "jdbc:postgresql://dpg-d7p51asm0tmc73d1tp5g-a:5432/packet_db_lvxf";
+    private static final String REMOTE_USER = "packet_db_lvxf_user";
+    private static final String REMOTE_PASS = "GvlxUvf2NuS3ayWW7lf0SVCxp1w5gPpE";
+
+    private static final String URL = System.getenv("JDBC_URL") != null ? System.getenv("JDBC_URL") : REMOTE_URL;
+    private static final String USER = System.getenv("JDBC_USER") != null ? System.getenv("JDBC_USER") : REMOTE_USER;
+    private static final String PASS = System.getenv("JDBC_PASSWORD") != null ? System.getenv("JDBC_PASSWORD") : REMOTE_PASS;
 
     static {
         try {
